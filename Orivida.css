@@ -282,3 +282,188 @@ footer {
   color: #415a77;
   border-top: 1px solid #778da9;
 }
+body {
+  transition: 0.3s;
+}
+
+.nav_links a {
+  transition: 0.3s;
+}
+
+.nav_links a:hover {
+  color: #778da9;
+}
+
+.home_button,
+.about_card,
+.profile_image {
+  transition: 0.3s;
+}
+
+.home_button:hover {
+  background: #778da9;
+  transform: translateY(-3px);
+}
+
+.about_card:hover {
+  transform: translateY(-5px);
+}
+
+.profile_image:hover {
+  transform: scale(1.04);
+}
+
+.theme_switch {
+  position: relative;
+  width: 50px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+.theme_switch input {
+  display: none;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  background: #415a77;
+  border-radius: 30px;
+  transition: 0.3s;
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  left: 3px;
+  bottom: 3px;
+  background: #e0e1dd;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+.theme_switch input:checked + .slider {
+  background: #778da9;
+}
+
+.theme_switch input:checked + .slider::before {
+  transform: translateX(24px);
+}
+
+body.dark_mode {
+  background: #0d1b2a;
+  color: #e0e1dd;
+}
+
+.dark_mode .nav_bar,
+.dark_mode footer {
+  background: #1b263b;
+  border-color: #415a77;
+}
+
+.dark_mode .logo,
+.dark_mode .nav_links a,
+.dark_mode .home_content h1,
+.dark_mode .home_content h2,
+.dark_mode .home_content p,
+.dark_mode .section_title,
+.dark_mode .about_text,
+.dark_mode .personal_info p,
+.dark_mode .hobby_card h3,
+.dark_mode .project_info p,
+.dark_mode .interest_card h3,
+.dark_mode .tech_card h3,
+.dark_mode .contact_content p {
+  color: #e0e1dd;
+}
+
+.dark_mode .welcome_text,
+.dark_mode .about_card h3,
+.dark_mode .project_info h3 {
+  color: #778da9;
+}
+
+.dark_mode .about_card,
+.dark_mode .hobby_card,
+.dark_mode .project_card,
+.dark_mode .interest_card,
+.dark_mode .tech_card {
+  background: #1b263b;
+  border-color: #415a77;
+}
+
+.dark_mode .interest_card:hover,
+.dark_mode .tech_card:hover {
+  background: #415a77;
+}
+
+@media (max-width: 900px) {
+  .nav_bar {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .nav_links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .about_container {
+    flex-direction: column;
+  }
+
+  .hobbies_container,
+  .interests_container,
+  .tech_container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  section {
+    padding: 60px 6%;
+  }
+
+  .home_content h1 {
+    font-size: 36px;
+  }
+
+  .home_content h2 {
+    font-size: 22px;
+  }
+
+  .section_title {
+    font-size: 30px;
+  }
+
+  .about_card {
+    padding: 25px;
+  }
+
+  .personal_info,
+  .hobbies_container,
+  .interests_container,
+  .tech_container {
+    grid-template-columns: 1fr;
+  }
+
+  .hobby_card img {
+    height: 220px;
+  }
+
+  .project_card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .project_card img {
+    width: 100%;
+  }
+
+  .nav_links {
+    gap: 12px;
+  }
+}
